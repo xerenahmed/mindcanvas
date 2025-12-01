@@ -1,0 +1,10 @@
+services:
+  erencanvas:
+    build: .
+    ports:
+      - "6677:6677"
+      - "3001:3001"
+    volumes:
+      - ./.env.local:/app/.env.local:ro
+    environment:
+      - NODE_ENV=development

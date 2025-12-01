@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>MindCanvas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        touch-action: none;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        overscroll-behavior: none;
+      }
+      /* Dot pattern background */
+      .bg-dot-pattern {
+        background-color: #1a1a1a;
+        background-image: radial-gradient(#3a3a3a 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      /* Custom scrollbar for card content */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 20px;
+      }
+
+      /* Pixel cat animations */
+      .pixel-cat {
+        position: relative;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+
+      .cat-eyes {
+        animation: cat-blink 4s infinite;
+      }
+
+      .cat-tail {
+        animation: cat-wag 2s ease-in-out infinite;
+      }
+
+      @keyframes cat-blink {
+        0%, 92%, 100% { opacity: 1; }
+        95%, 97% { opacity: 0; }
+      }
+
+      @keyframes cat-wag {
+        0%, 100% { transform: rotate(-8deg); }
+        50% { transform: rotate(8deg); }
+      }
+
+      .pixel-cat.walking {
+        animation: cat-walk 0.3s steps(2) infinite;
+      }
+
+      @keyframes cat-walk {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-2px); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
